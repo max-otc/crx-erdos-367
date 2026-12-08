@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Alpoge.AbcInequalityRationals
 
 /-!
 # Erdős Problem 367, part (i), from L. Alpöge's explicit abc inequality
@@ -16,10 +17,9 @@ number `n` and all positive coprime natural numbers `a`, `b` with `a + b = c`,
 `c ≤ T(n) · rad(abc) ^ (1 + 1 / (n + 1))`, where `rad` is the product of the distinct prime factors,
 `T(n) = tower 3 (12 n + 90)`, `tower 0 x = x` and `tower (h + 1) x = 2 ^ tower h x`.
 
-The text from the first `set_option` to `end AbcInequalityRationals` is copied byte for byte from his file
-`AbcInequalityRationals.lean`
-(SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af`), with two changes: this module header replaces `import Mathlib`, and his closing
-declaration `theorem statement : Statement := sorry` is omitted. The definitions and statements copied
+`AbcInequalityRationals.Statement` is imported, with the definitions it uses, from `Alpoge/AbcInequalityRationals.lean`: his file
+`AbcInequalityRationals.lean` (SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af`) with the module header. The file is not part of this
+repository; `fetch-alpoge.sh` downloads it and checks the hash. The definitions and statements copied
 from formal-conjectures (`FormalConjectures/ErdosProblems/367.lean`) are verbatim; each theorem is named after its formal-conjectures
 statement, with the suffix `_of_statement`.
 -/
@@ -29,50 +29,6 @@ statement, with the suffix `_of_statement`.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
-
-namespace AbcInequalityRationals
-
-section
-
-namespace AbcStatement
-
-open NumberField Height IsDedekindDomain Real Module
-
-def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
-
-def NaturalInequalityAt (ε K : ℝ) : Prop :=
-  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (1 + ε)
-
-end AbcStatement
-
-end
-
-section
-
-namespace AbcStatement
-
-def tower : ℕ → ℕ → ℕ
-  | 0, x => x
-  | h + 1, x => 2 ^ tower h x
-
-end AbcStatement
-
-end
-
-section
-
-namespace AbcStatement
-
-def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
-
-end AbcStatement
-
-end
-
-def Statement : Prop :=
-  AbcStatement.AbcInequality
-
-end AbcInequalityRationals
 
 open Asymptotics Filter
 
