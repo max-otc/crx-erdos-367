@@ -40,7 +40,7 @@ Files: `AbcCond/Erdos367.lean` (part (i); the core bound is `powerful_part_conse
 
 **Verify.** `./verify.sh`, about 2.5 min with the Mathlib cache present: hashes, build, `lake env lean --trust=0 -DwarningAsError=true` with the axiom check, definition tests, `lake comparator` with the Lean kernel and nanoda. On macOS comparator runs without its bubblewrap sandbox; on Linux it runs sandboxed.
 
-**AI role and owner.** AI systems wrote the Lean proofs and the note, searched the literature and packed the release files; independent AI runs checked the Lean, the statement match, the proof and the credit (`history.md` per step). Owner: Max Guillabert. Sign-off: pending.
+**AI role and owner.** AI systems wrote the Lean proofs and the note, searched the literature and packed the release files; independent AI runs checked the Lean, the statement match, the proof and the credit (`history.md` per step). Sign-off: Max Guillabert (CRX) and C. Camelo (University of Warwick), 8 Dec 2026.
 
 **License.** Apache-2.0 for `AbcCond/`; `exists_pell_bound` keeps the Apache-2.0 notice of its source. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
 
