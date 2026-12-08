@@ -1,5 +1,9 @@
-import Mathlib
-import AbcCond.Erdos935
+module
+
+public import Mathlib
+public import AbcCond.Erdos935
+
+@[expose] public section
 
 /-!
 # Erdős Problem 367, part i, from the abc conjecture

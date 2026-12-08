@@ -1,6 +1,10 @@
-import Mathlib
-import AbcCond.Erdos367
-import AbcCond.Erdos367Solved
+module
+
+public import Mathlib
+public import AbcCond.Erdos367
+public import AbcCond.Erdos367Solved
+
+@[expose] public section
 
 /-!
 # Erdős Problem 367 in full

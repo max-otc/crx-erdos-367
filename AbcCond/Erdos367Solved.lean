@@ -5,8 +5,12 @@ licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/L
 distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND. Change: the
 added bound `2 * x ≤ 6 ^ 3 ^ k`.
 -/
-import Mathlib
-import AbcCond.Erdos367
+module
+
+public import Mathlib
+public import AbcCond.Erdos367
+
+@[expose] public section
 
 /-!
 # Erdős Problem 367: the solved parts (unconditional)
