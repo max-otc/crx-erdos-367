@@ -72,8 +72,4 @@ theorem erdos_367_of_abc (h : MasserOesterle) : FC_erdos_367 :=
   ⟨erdos_367_parts_i_of_abc h, erdos_367_parts_ii, erdos_367_variants_k_le_two,
     erdos_367_variants_k_ge_three_lower, erdos_367_variants_higher_full_parts⟩
 
-/-- Erdős 367 in full, from the released abc statement (carries its `sorry`). -/
-theorem erdos_367 : FC_erdos_367 :=
-  erdos_367_of_abc (masserOesterle_of_statement AbcInequalityRationals.statement)
-
 end AbcCond.Erdos367

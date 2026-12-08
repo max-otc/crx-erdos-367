@@ -117,8 +117,4 @@ theorem erdos_367_parts_i_of_abc (h : MasserOesterle) : FC_parts_i := by
     exact_mod_cast Nat.le_of_dvd (B_pos _)
       ((Finset.prod_dvd_prod_of_subset _ _ _ hsub).trans (prod_B_dvd _ hne))
 
-/-- Erdős 367 part i, from the released abc statement (carries its `sorry`). -/
-theorem erdos_367_parts_i : FC_parts_i :=
-  erdos_367_parts_i_of_abc (masserOesterle_of_statement AbcInequalityRationals.statement)
-
 end AbcCond.Erdos367

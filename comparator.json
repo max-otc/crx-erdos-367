@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos367.erdos_367.parts.i_of_statement"
+    "Erdos367.erdos_367.parts.i_of_abc"
   ],
   "permitted_axioms": [
     "propext",

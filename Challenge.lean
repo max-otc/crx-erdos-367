@@ -3,76 +3,32 @@ module
 public import Mathlib
 
 /-!
-# Erdős Problem 367, part (i), from L. Alpöge's explicit abc inequality
+# Erdős Problem 367, part (i), from the abc conjecture
 
-L. Alpöge released Lean statements of results he announced, without their proofs, on 7 December 2026
-(https://alpo.ge/statements_only.tar.gz). Each theorem in this file proves an implication from one of
-those statements, `AbcInequalityRationals.Statement`, to statements of formal-conjectures
-(https://github.com/google-deepmind/formal-conjectures, commit `599cfdf`). No theorem proves
-`AbcInequalityRationals.Statement`: it is a hypothesis of each theorem.
+Each theorem in this file proves a statement of formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures, commit `599cfdf`) from the abc conjecture
+in the form `ABC.abc` of formal-conjectures: for every `ε > 0` there are only finitely many triples
+`(a, b, c)` of pairwise coprime positive integers with `a + b = c` and `c > rad(abc) ^ (1 + ε)`, where
+`rad(n)` is the product of the distinct prime factors of `n`. The abc conjecture is open; it is a
+hypothesis of each theorem.
 
-`AbcInequalityRationals.Statement` is an explicit form of the abc conjecture: for every natural
-number `n` and all positive coprime natural numbers `a`, `b` with `a + b = c`,
-`c ≤ T(n) · rad(abc) ^ (1 + 1 / (n + 1))`, where `rad` is the product of the distinct prime factors,
-`T(n) = tower 3 (12 n + 90)`, `tower 0 x = x` and `tower (h + 1) x = 2 ^ tower h x`.
-
-The text from the first `set_option` to `end AbcInequalityRationals` is copied byte for byte from his file
-`AbcInequalityRationals.lean`
-(SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af`), with two changes: this module header replaces `import Mathlib`, and his closing
-declaration `theorem statement : Statement := sorry` is omitted. The definitions and statements copied
-from formal-conjectures (`FormalConjectures/ErdosProblems/367.lean`) are verbatim; each theorem is named after its formal-conjectures
-statement, with the suffix `_of_statement`.
+The definitions `ABC.radical` and `Erdos367.B` and the statements are copied verbatim from formal-conjectures
+(Apache-2.0), files `FormalConjectures/Wikipedia/ABC.lean`, `FormalConjectures/ErdosProblems/367.lean`, with the same names. formal-conjectures states the hypothesis as the
+theorem `ABC.abc`; this project cannot import formal-conjectures, so the hypothesis is written out,
+copied verbatim from `ABC.abc`, with `open ABC in` so that `radical` resolves. Each theorem is named
+after its formal-conjectures statement, with the suffix `_of_abc`.
 -/
 
 @[expose] public section
 
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
+namespace ABC
 
-namespace AbcInequalityRationals
+/--
+The radical of `n` denoted is the product of the distinct prime factors of `n`.
+-/
+def radical (n : ℕ) : ℕ := n.primeFactors.prod id
 
-section
-
-namespace AbcStatement
-
-open NumberField Height IsDedekindDomain Real Module
-
-def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
-
-def NaturalInequalityAt (ε K : ℝ) : Prop :=
-  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (1 + ε)
-
-end AbcStatement
-
-end
-
-section
-
-namespace AbcStatement
-
-def tower : ℕ → ℕ → ℕ
-  | 0, x => x
-  | h + 1, x => 2 ^ tower h x
-
-end AbcStatement
-
-end
-
-section
-
-namespace AbcStatement
-
-def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
-
-end AbcStatement
-
-end
-
-def Statement : Prop :=
-  AbcStatement.AbcInequality
-
-end AbcInequalityRationals
+end ABC
 
 open Asymptotics Filter
 
@@ -84,12 +40,16 @@ namespace Erdos367
 def B (r n : ℕ) : ℕ :=
   ∏ i ∈ n.factorization.support with r ≤ n.factorization i, i ^ n.factorization i
 
+open ABC in
 /-- For every fixed $k \geq 1$, $\prod_{n \leq m < n+k} B_2(m) \ll n^{2+o(1)}$, where $B_2(m)$ is
 the $2$-full part of $m$.
 
 The conclusion is formal-conjectures `Erdos367.erdos_367.parts.i`, verbatim; the hypothesis is
-`AbcInequalityRationals.Statement`. -/
-theorem erdos_367.parts.i_of_statement (h : AbcInequalityRationals.Statement) :
+formal-conjectures `ABC.abc`, written out. -/
+theorem erdos_367.parts.i_of_abc
+    (habc : ∀ (ε : ℝ) (hε : 0 < ε),
+    {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧ ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧
+    a + b = c ∧ (radical <| a * b * c : ℝ)^(1 + ε) < c}.Finite) :
     ∀ k : ℕ, 1 ≤ k →
     ∃ e : ℕ → ℝ,
       e =o[atTop] (1 : ℕ → ℝ) ∧
