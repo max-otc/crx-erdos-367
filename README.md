@@ -1,15 +1,17 @@
-# Erdős Problem #367, part (i), from the abc conjecture: Palomar snapshot
+# Erdős Problem #367, part (i): Lean 4 proof
 
-This branch is the snapshot submitted to the Palomar registry. The `main` branch holds the full release (paper, notes).
+First public Lean-checked proof, conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-367, commit 6111419, PALOMAR-2026-12-08-000078). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
 
-**Result.** `Challenge.lean` states, and `Solution.lean` proves, that the abc conjecture in the form of formal-conjectures `ABC.abc` implies part (i) of Erdős Problem 367 in its formal-conjectures form (`Erdos367.erdos_367.parts.i`, commit 599cfdf). Axioms: propext, Classical.choice, Quot.sound.
+**Result.** `Challenge.lean` states, and `Solution.lean` proves, part (i) of Erdős Problem 367 in its formal-conjectures form (`Erdos367.erdos_367.parts.i`, commit 599cfdf): for every fixed k ≥ 1, the product of the 2-full parts of n, …, n+k−1 is at most n^(2+o(1)). Axioms: propext, Classical.choice, Quot.sound.
 
-**Proof.** The product of the 2-full parts of n, …, n+k−1 is bounded by n^(2+ε) with the argument of de Weger and van de Woestijne (Acta Arith. 90 (1999), Prop. 3.3), as presented by Shorey and Tijdeman (arXiv:1612.05438, Section 8); Langevin (C. R. Acad. Sci. Paris 317 (1993)) gives the radical bound in general. `AbcCond.masserOesterle_of_abcFinite` passes from `ABC.abc` to its constant form.
+**Proof.** The bound n^(2+ε) is the argument of de Weger and van de Woestijne (Acta Arith. 90 (1999), Prop. 3.3), as presented by Shorey and Tijdeman (arXiv:1612.05438, Section 8); Langevin (C. R. Acad. Sci. Paris 317 (1993)) gives the radical bound in general. `Derivations.lean` holds the derivation from the constant form of abc. The abc input is `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` from openai/math (https://github.com/openai/math, commit 0a7d702).
 
-**Also in the tree, not compared.** Part (ii) and the variants `k_le_two`, `k_ge_three_lower`, `higher_full_parts`, unconditional (`AbcCond/Erdos367Solved.lean`; one lemma adapted from D. Veljjanoski's `veljjanoski/erdos935-palomar`, Apache-2.0).
+**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (505 files), copied verbatim from `lean/` of openai/math at commit 0a7d702, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
 
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
+**Build.** Lean v4.34.1, Mathlib `d13f23b7`: `lake exe cache get && lake build`.
 
-**License.** Apache-2.0 for the whole snapshot (`LICENSE`). Definitions and statements copied from formal-conjectures (Google DeepMind) are under its Apache-2.0 licence, as noted in each file.
+**History.** Version 1 (commit 806437d, branch `palomar`) proved the same statement from the abc conjecture as a hypothesis.
 
-Max Guillabert (CRX), 8 December 2026.
+**License.** Apache-2.0 (`LICENSE`). Definitions and statements copied from formal-conjectures (Google DeepMind) are under its Apache-2.0 licence.
+
+Max Guillabert (CRX), 12 December 2026.
