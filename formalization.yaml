@@ -57,7 +57,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
     relationship: "builds-on"
-    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (505 files under OAI/, Apache-2.0) is copied verbatim and built from source; OAI/SHA256SUMS lists the files."
+    note: "openai/math (commit 0a7d702): `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc theorem in constant form. Its import closure (507 files under OAI/, Apache-2.0) is copied with the Mathlib-rename changes listed in OAI/PATCHES.md and built from source; OAI/SHA256SUMS lists the files."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/367.lean"
     relationship: "other"
     note: "formal-conjectures (commit 599cfdf): `Erdos367.erdos_367.parts.i`, with the definition `Erdos367.B`. The conclusions of the compared theorems are copied verbatim from these statements."
@@ -71,7 +71,7 @@ related_formalizations:
     relationship: "independent"
     note: "Lean 4 (5 December 2026) on the r-full variants of Problem 367 under abc; it does not state part (i). The Lean here does not use it."
 status:
-  scope: "Part (i) of Erdős Problem 367, with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied verbatim under OAI/ and built from source. Derivations.lean also proves parts (i) and (iii) of Erdős Problem 935 from the constant form of abc; they are not compared here."
+  scope: "Part (i) of Erdős Problem 367, with no hypothesis. The abc input is the abc theorem of openai/math at commit 0a7d702; its import closure is copied under OAI/, with the changes listed in OAI/PATCHES.md, and built from source. Derivations.lean also proves parts (i) and (iii) of Erdős Problem 935 from the constant form of abc; they are not compared here."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -93,11 +93,11 @@ automation:
       models:
         - "claude-opus-5-5"
       framework: "Claude Code"
-      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; the port to Lean v4.34.1 with Codex, OpenAI) in a research process run by CRX."
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; the ports to Lean v4.34.1 with Codex, OpenAI, and to Lean v4.35.0-rc2 with Claude) in a research process run by CRX."
   notes: "No human mathematician has yet checked the proofs."
 fidelity:
   divergences: "None: the statement is formal-conjectures `Erdos367.erdos_367.parts.i`, verbatim."
 review:
   status: "agent-reviewed"
-  notes: "CRX Lean build of the derivation against the openai/math files at commit 0a7d702 (Lean v4.34.1, Mathlib d13f23b7), 12 Dec 2026: the theorem depends only on propext, Classical.choice and Quot.sound. This package adds the Lean module headers and vendors the openai/math import closure under OAI/. The derivation was checked by independent AI readers for version 1. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+  notes: "CRX Lean build of the derivation against the openai/math files at commit 0a7d702 (built here on Lean v4.35.0-rc2, Mathlib 0653561), 12 Dec 2026: the theorem depends only on propext, Classical.choice and Quot.sound. This package adds the Lean module headers and vendors the openai/math import closure under OAI/, with the Mathlib-rename changes listed in OAI/PATCHES.md. The derivation was checked by independent AI readers for version 1. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."

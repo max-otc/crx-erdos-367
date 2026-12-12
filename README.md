@@ -6,9 +6,9 @@ First public Lean-checked proof, conditional on abc, published 8 Dec 2026 (https
 
 **Proof.** The bound n^(2+ε) is the argument of de Weger and van de Woestijne (Acta Arith. 90 (1999), Prop. 3.3), as presented by Shorey and Tijdeman (arXiv:1612.05438, Section 8); Langevin (C. R. Acad. Sci. Paris 317 (1993)) gives the radical bound in general. `Derivations.lean` holds the derivation from the constant form of abc. The abc input is `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` from openai/math (https://github.com/openai/math, commit 0a7d702).
 
-**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (505 files), copied verbatim from `lean/` of openai/math at commit 0a7d702, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
+**OAI/.** The import closure of `OAI.NumberTheory.ABC.Main` (507 files), copied from `lean/` of openai/math at commit 0a7d702 with the changes listed in `OAI/PATCHES.md`, under its Apache-2.0 licence (`OAI/LICENSE`). `OAI/SHA256SUMS` lists the files.
 
-**Build.** Lean v4.34.1, Mathlib `d13f23b7`: `lake exe cache get && lake build`.
+**Build.** Lean v4.35.0-rc2, Mathlib `065356127b1d`: `lake exe cache get && lake build`. `OAI/PATCHES.md` lists the changes to the openai/math files for this toolchain.
 
 **History.** Version 1 (commit 806437d, branch `palomar`) proved the same statement from the abc conjecture as a hypothesis.
 
