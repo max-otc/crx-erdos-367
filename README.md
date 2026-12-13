@@ -1,8 +1,10 @@
 # Erdős Problem #367 in full: Lean 4 proof
 
-First public Lean-checked proof, conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-367, commit 6111419, PALOMAR-2026-12-08-000078). Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
+Lean-checked proof, conditional on abc, published 8 Dec 2026 (https://github.com/max-otc/crx-erdos-367, commit 6111419). Palomar registered version 1 as PALOMAR-2026-12-08-000078 from commit `806437d` (branch `palomar`), a snapshot with the formal-conjectures abc as hypothesis and no Alpöge file. Unconditional since OpenAI's abc release on 12 Dec 2026; the Lean build against openai/math passes with standard axioms.
 
 **Unconditional version.** Branch `palomar-v2`, commit `dfddf38`: part (i) with no hypothesis, from `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul` (openai/math, commit `0a7d702`, Apache-2.0, vendored under `OAI/`). Filed on Palomar as version 2 of PALOMAR-2026-12-08-000078. The text below describes version 1.
+
+**Checks.** Version 2 (commit `aac0884`, the port of `dfddf38` to Lean v4.35.0-rc2 and Mathlib `0653561`): CRX Lean build against openai/math `0a7d702` and an axiom check, 12 Dec 2026; no AI review of version 2 is on record. The label `agent-reviewed` in its Palomar metadata refers to the AI review of the version 1 derivation. Version 1: independent AI runs checked the Lean, the statement match, the proof and the credit (`history.md`).
 
 **Credit.**
 - Part (ii) and the variants `k_le_two` and `k_ge_three_lower`: W. van Doorn (erdosproblems.com forum, thread 367), as cited by formal-conjectures. The Lean proof here takes the Pell solutions x² = 8y² + 1 with n = x − 1, as in Daniel Veljjanoski, `veljjanoski/erdos935-palomar`, commit `80decbdd1cca367db2185caf5e62acefc28a71d6`, 1 November 2026 (Apache-2.0); `exists_pell_bound` adapts his `exists_pell`. S. D. Hughes, `scottdhughes/erdos367`, commit `6666c2f1bf7be45a2b91e70a24b1f1a2ab8b672b`, 10 June 2026, gives an earlier Lean proof of an n² log n lower bound with n = 8y²; its code is not used here.
